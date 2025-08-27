@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor de Metadatos MP3</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+</head>
+<body class="light-mode">
+    <div class="theme-switcher">
+        <button id="themeToggle">☀️ / 🌙</button>
+    </div>
+
+    <div class="container neumorphic">
+        <h1>Editor de Metadatos MP3</h1>
+        <p>Sube tu canción, edita la información y descárgala al instante.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flashes neumorphic-inset">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <form method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="mp3_file" class="neumorphic-text">Selecciona un archivo MP3:</label>
+                <input type="file" name="mp3_file" accept=".mp3" required class="neumorphic-input">
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="title" class="neumorphic-text">Título:</label>
+                    <input type="text" name="title" placeholder="Título de la canción" class="neumorphic-input">
+                </div>
+                <div class="form-group">
+                    <label for="artist" class="neumorphic-text">Intérprete:</label>
+                    <input type="text" name="artist" placeholder="Nombre del artista" class="neumorphic-input">
+                </div>
+                <div class="form-group">
+                    <label for="album" class="neumorphic-text">Álbum:</label>
+                    <input type="text" name="album" placeholder="Nombre del álbum" class="neumorphic-input">
+                </div>
+                <div class="form-group">
+                    <label for="year" class="neumorphic-text">Año:</label>
+                    <input type="number" name="year" placeholder="Ej: 2023" class="neumorphic-input">
+                </div>
+                <div class="form-group">
+                    <label for="track_num" class="neumorphic-text">Num. Pista:</label>
+                    <input type="number" name="track_num" placeholder="Ej: 5" class="neumorphic-input">
+                </div>
+                <div class="form-group">
+                    <label for="genre" class="neumorphic-text">Género:</label>
+                    <input type="text" name="genre" placeholder="Ej: Rock" class="neumorphic-input">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="comment" class="neumorphic-text">Comentario:</label>
+                <textarea name="comment" rows="3" placeholder="Añade un comentario..." class="neumorphic-input"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="album_art" class="neumorphic-text">Imagen del disco (Portada):</label>
+                <input type="file" name="album_art" accept="image/jpeg, image/png" class="neumorphic-input">
+            </div>
+
+            <button type="submit" class="neumorphic-button">Descargar</button>
+        </form>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Cargar el tema guardado o establecer el predeterminado
+        const currentTheme = localStorage.getItem('theme') || 'light-mode';
+        body.className = currentTheme;
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                body.classList.replace('light-mode', 'dark-mode');
+                localStorage.setItem('theme', 'dark-mode');
+            } else {
+                body.classList.replace('dark-mode', 'light-mode');
+                localStorage.setItem('theme', 'light-mode');
+            }
+        });
+    </script>
+</body>
+</html>

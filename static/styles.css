@@ -1,0 +1,235 @@
+:root {
+    /* Colores para Modo Claro */
+    --light-bg: #e0e0e0;
+    --light-surface: #e0e0e0;
+    --light-shadow-dark: #b8b8b8;
+    --light-shadow-light: #ffffff;
+    --light-text-primary: #333333;
+    --light-text-secondary: #555555;
+    --light-accent-bg: linear-gradient(145deg, #4facfe, #00f2fe); /* Azul-cian */
+    --light-input-bg: #e0e0e0;
+    --light-border: #cccccc;
+    --light-flash-bg: #f44336; /* Rojo */
+    --light-flash-text: #ffffff;
+}
+
+.dark-mode {
+    /* Colores para Modo Oscuro */
+    --dark-bg: #2c2c2c;
+    --dark-surface: #2c2c2c;
+    --dark-shadow-dark: #222222;
+    --dark-shadow-light: #363636;
+    --dark-text-primary: #e0e0e0;
+    --dark-text-secondary: #aaaaaa;
+    --dark-accent-bg: linear-gradient(145deg, #6a11cb, #2575fc); /* Púrpura-azul */
+    --dark-input-bg: #2c2c2c;
+    --dark-border: #444444;
+    --dark-flash-bg: #d32f2f; /* Rojo oscuro */
+    --dark-flash-text: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Variables de tema */
+.light-mode {
+    background-color: var(--light-bg);
+    color: var(--light-text-primary);
+}
+
+.dark-mode {
+    background-color: var(--dark-bg);
+    color: var(--dark-text-primary);
+}
+
+/* Estilos Neumórficos */
+.neumorphic {
+    border-radius: 20px;
+    background: var(--surface-color);
+    box-shadow: 8px 8px 16px var(--shadow-dark-color),
+                -8px -8px 16px var(--shadow-light-color);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.neumorphic-inset {
+    border-radius: 12px;
+    background: var(--surface-color);
+    box-shadow: inset 5px 5px 10px var(--shadow-dark-color),
+                inset -5px -5px 10px var(--shadow-light-color);
+    padding: 1rem;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.neumorphic-input {
+    border: none;
+    outline: none;
+    background: var(--input-bg-color);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    box-shadow: inset 4px 4px 8px var(--shadow-dark-color),
+                inset -4px -4px 8px var(--shadow-light-color);
+    color: var(--text-primary-color);
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.neumorphic-input::placeholder {
+    color: var(--text-secondary-color);
+    opacity: 0.7;
+}
+
+.neumorphic-input:focus {
+    box-shadow: inset 2px 2px 5px var(--shadow-dark-color),
+                inset -2px -2px 5px var(--shadow-light-color),
+                0 0 0 3px var(--accent-color-light); /* Borde de enfoque suave */
+}
+
+.neumorphic-button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background: var(--accent-bg-color);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--light-flash-text); /* Siempre blanco para el botón de acento */
+    box-shadow: 6px 6px 12px var(--shadow-dark-color),
+                -6px -6px 12px var(--shadow-light-color);
+    transition: all 0.2s ease-in-out;
+    width: 100%;
+}
+
+.neumorphic-button:hover {
+    box-shadow: 3px 3px 6px var(--shadow-dark-color),
+                -3px -3px 6px var(--shadow-light-color);
+    transform: scale(0.98);
+}
+
+.neumorphic-button:active {
+    box-shadow: inset 2px 2px 5px var(--shadow-dark-color),
+                inset -2px -2px 5px var(--shadow-light-color);
+    transform: scale(0.97);
+}
+
+/* Estilos específicos de los elementos */
+h1 {
+    text-align: center;
+    margin-bottom: 0.8rem;
+    font-size: 2.2rem;
+    color: var(--text-primary-color);
+}
+
+p {
+    text-align: center;
+    color: var(--text-secondary-color);
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: var(--text-primary-color);
+    font-size: 1.05rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.flashes {
+    list-style: none;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--light-flash-text);
+    background-color: var(--flash-bg-color);
+}
+
+/* TemaSwitcher */
+.theme-switcher {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.theme-switcher button {
+    background: var(--surface-color);
+    color: var(--text-primary-color);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 6px 6px 12px var(--shadow-dark-color),
+                -6px -6px 12px var(--shadow-light-color);
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.theme-switcher button:hover {
+    box-shadow: 3px 3px 6px var(--shadow-dark-color),
+                -3px -3px 6px var(--shadow-light-color);
+    transform: scale(0.98);
+}
+
+.theme-switcher button:active {
+    box-shadow: inset 2px 2px 5px var(--shadow-dark-color),
+                inset -2px -2px 5px var(--shadow-light-color);
+    transform: scale(0.97);
+}
+
+/* Mapeo de variables CSS para el tema actual */
+.light-mode {
+    --bg-color: var(--light-bg);
+    --surface-color: var(--light-surface);
+    --shadow-dark-color: var(--light-shadow-dark);
+    --shadow-light-color: var(--light-shadow-light);
+    --text-primary-color: var(--light-text-primary);
+    --text-secondary-color: var(--light-text-secondary);
+    --accent-bg-color: var(--light-accent-bg);
+    --input-bg-color: var(--light-input-bg);
+    --border-color: var(--light-border);
+    --flash-bg-color: var(--light-flash-bg);
+    --accent-color-light: #87ceeb; /* Un azul claro para el enfoque */
+}
+
+.dark-mode {
+    --bg-color: var(--dark-bg);
+    --surface-color: var(--dark-surface);
+    --shadow-dark-color: var(--dark-shadow-dark);
+    --shadow-light-color: var(--dark-shadow-light);
+    --text-primary-color: var(--dark-text-primary);
+    --text-secondary-color: var(--dark-text-secondary);
+    --accent-bg-color: var(--dark-accent-bg);
+    --input-bg-color: var(--dark-input-bg);
+    --border-color: var(--dark-border);
+    --flash-bg-color: var(--dark-flash-bg);
+    --accent-color-light: #5f2c82; /* Un púrpura claro para el enfoque */
+}

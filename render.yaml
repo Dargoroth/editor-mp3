@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: editor-mp3
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.9 # Puedes usar una versión más reciente si lo prefieres
